@@ -23,6 +23,9 @@ src_compile() {
 	cd LIBRARY && emake \
 		CC=gcc \
 		CFLAGS=-fPIC \
+		CXXFLAGS=-fPIC \
+		LDFLAGS=-fPIC \
+		CFLAGS_OPT="-O2 -fPIC" \
 		CALL_BY_REF=0 \
 		GLOBAL_RND=0 \
 		GLOBAL_FLAGS=0 \

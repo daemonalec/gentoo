@@ -8,7 +8,6 @@ POSTGRES_USEDEP="server(+)"
 
 inherit flag-o-matic postgres-multi toolchain-funcs
 
-
 DESCRIPTION="A powerful, scalable, MonogDB-compatible open-source database"
 HOMEPAGE="https://documentdb.io/"
 MY_PV=$(ver_rs 2- -)
@@ -23,6 +22,8 @@ DEPEND="${POSTGRES_DEP}"
 RDEPEND="
 	${DEPEND}
 	dev-db/postgis
+	dev-db/pgvector
+	dev-db/pgcron
 "
 BDEPEND="
 	virtual/pkgconfig
