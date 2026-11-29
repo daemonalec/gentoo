@@ -18,12 +18,6 @@ DEPEND=""
 RDEPEND="${DEPEND}"
 BDEPEND=""
 
-src_prepare() {
-	default
-	mkdir "${WORKDIR}/lib" || die
-	touch "${WORKDIR}/lib/.directory_exists"
-}
-
 src_compile() {
 	# TODO: cross-building support is going to require patches to makefile.iml_head
 	cd LIBRARY && emake \
@@ -33,7 +27,7 @@ src_compile() {
 		GLOBAL_RND=0 \
 		GLOBAL_FLAGS=0 \
 		UNCHANGED_BINARY_STATUS_FLAGS=0 \
-		LIB_DIR="${WORKDIR}/lib"
+		A=a
 }
 
 src_install() {
