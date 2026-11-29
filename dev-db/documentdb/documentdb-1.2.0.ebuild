@@ -27,6 +27,7 @@ RDEPEND="
 BDEPEND="
 	virtual/pkgconfig
 	dev-libs/libbson
+	dev-libs/dfpmath
 "
 
 src_compile() {
