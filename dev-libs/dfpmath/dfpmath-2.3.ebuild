@@ -32,6 +32,16 @@ src_compile() {
 
 src_install() {
 	default
+	doheader LIBRARY/src/bid_b2d.h
 	doheader LIBRARY/src/bid_conf.h
+	doheader LIBRARY/src/bid_div_macros.h
+	doheader LIBRARY/src/bid_functions.h
+	doheader LIBRARY/src/bid_gcc_intrinsics.h
+	doheader LIBRARY/src/bid_inline_add.h
+	doheader LIBRARY/src/bid_internal.h
+	doheader LIBRARY/src/bid_sqrt_macros.h
+	doheader LIBRARY/src/bid_strtod.h
+	doheader LIBRARY/src/bid_trans.h
+	doheader LIBRARY/src/bid_wrap_names.h
 	dolib.a  LIBRARY/libbid.a
 }
