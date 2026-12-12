@@ -1,0 +1,20 @@
+--- a/Makefile.cflags.orig	2026-12-12 09:27:39.528974140 -0600
++++ b/Makefile.cflags	2026-12-12 09:27:51.056270304 -0600
+@@ -1,7 +1,7 @@
+ 
+ 
+ PG_CONFIG ?= pg_config
+-LIBBSON := $(shell pkg-config --cflags libbson-static-1.0)
++LIBBSON := $(shell pkg-config --cflags libbson-1.0)
+ 
+ OSS_POSTGRES_MAJOR_VERSION := $(firstword $(subst ., ,$(word 2,$(shell $(PG_CONFIG) --version))))
+ 
+@@ -23,7 +23,7 @@
+ 
+ 
+ PG_CPPFLAGS = $(LIBBSON) -I$(libpq_srcdir) -Isrc -Iinclude -Ibuild/include/
+-PG_LDFLAGS = $(shell pkg-config --static --libs --cflags libbson-static-1.0) -L/usr/lib
++PG_LDFLAGS = $(shell pkg-config --libs --cflags libbson-1.0) -L/usr/lib
+ PG_LDFLAGS += -Wl,-rpath=$(shell $(PG_CONFIG) --pkglibdir)
+ 
+ ifeq ($(USE_DOCUMENTDB_CORE),1)

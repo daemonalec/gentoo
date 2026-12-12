@@ -31,13 +31,18 @@ BDEPEND="
 	dev-libs/dfpmath
 "
 
+src_prepare() {
+	postgres-multi_src_prepare
+	postgres-multi_foreach eapply "${FILESDIR}"/libbson.patch
+}
+
 src_compile() {
 	postgres-multi_foreach emake \
 		CC="$(tc-getCC)" \
 		CXX="$(tc-getCXX)" \
-		PG_CFLAGS="$( $(tc-getPKG_CONFIG) --cflags libbson-1.0 ) -Wno-error=clobbered" \
+		PG_CFLAGS="-Wno-error=clobbered" \
+		CXXFLAGS="-fPIC -Wno-error=clobbered" \
 		LDFLAGS="-fPIC" \
-		CXXFLAGS="-fPIC" \
 		PGCONFIG="${PG_CONFIG}" \
 		PREFIX="${EPREFIX}/usr"
 }
