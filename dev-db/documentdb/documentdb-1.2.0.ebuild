@@ -43,6 +43,7 @@ src_compile() {
 		PG_CFLAGS="-Wno-error=clobbered" \
 		CXXFLAGS="-fPIC -Wno-error=clobbered" \
 		LDFLAGS="-fPIC" \
+		LDFLAGS+="-lbid" \
 		PGCONFIG="${PG_CONFIG}" \
 		PREFIX="${EPREFIX}/usr"
 }
